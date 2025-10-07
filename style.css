@@ -1,0 +1,204 @@
+/* --- Thiết lập chung & Font --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Nền xám nhạt */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Bố cục CV --- */
+.cv-container {
+    display: flex;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden; /* Quan trọng để sidebar và content không tràn */
+}
+
+/* --- Thanh Bên (Sidebar) --- */
+.sidebar {
+    width: 35%;
+    background-color: #1a4d80; /* Màu xanh đậm Haravan */
+    color: #fff;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+.profile-photo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-photo img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid #00c7e2; /* Màu xanh ngọc nhẹ */
+    object-fit: cover;
+}
+
+.sidebar h3 {
+    color: #00c7e2;
+    border-bottom: 2px solid #00c7e2;
+    padding-bottom: 5px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.contact-section p {
+    margin: 8px 0;
+    font-size: 0.95em;
+}
+
+.contact-section i {
+    margin-right: 10px;
+}
+
+/* --- Kỹ Năng (Progress Bar) --- */
+.skill-item {
+    margin-bottom: 15px;
+}
+
+.skill-item p {
+    margin: 0 0 5px 0;
+    font-weight: bold;
+}
+
+.progress-bar {
+    background-color: #007bff4d; /* Nền thanh tiến trình nhạt */
+    height: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    /* KHÔNG DÙNG: display: flex; align-items: center; justify-content: flex-end; */
+    
+    position: relative; /* Quan trọng: Để định vị tuyệt đối cho span */
+}
+
+.progress-bar span {
+    display: block;
+    height: 100%;
+    background-color: #00c7e2; 
+    transition: width 1s ease-in-out; 
+    
+    /* === BỔ SUNG để hiển thị phần trăm ở VỊ TRÍ TUYỆT ĐỐI === */
+    position: absolute; /* Quan trọng: Định vị tuyệt đối */
+    top: 0;
+    left: 0;
+    
+    /* Thiết lập cho phần trăm */
+    width: 100%; /* Đảm bảo nó chiếm đủ chiều rộng của thanh */
+    
+    /* Dùng Flexbox để CĂN GIỮA VĂN BẢN 95% */
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: flex-end; /* Đẩy chữ sang phải */
+    
+    /* Văn bản hiển thị */
+    padding-right: 5px; 
+    font-size: 0.8em;
+    color: #1a4d80;
+    font-weight: bold;
+    /* ========================================================= */
+}
+
+/* --- Sở Thích --- */
+.interests-list span {
+    display: inline-block;
+    background-color: #00c7e2;
+    color: #1a4d80;
+    padding: 5px 10px;
+    margin: 5px 5px 0 0;
+    border-radius: 5px;
+    font-size: 0.85em;
+}
+
+/* --- Nội Dung Chính (Content) --- */
+.content {
+    width: 65%;
+    padding: 30px 40px;
+    box-sizing: border-box;
+}
+
+.profile-header h1 {
+    font-size: 2.5em;
+    color: #1a4d80;
+    margin-bottom: 5px;
+}
+
+.application-title {
+    font-size: 1.1em;
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+section h2 {
+    font-size: 1.6em;
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* --- Dự Án và Kinh nghiệm --- */
+.project-entry {
+    margin-bottom: 25px;
+    padding-left: 15px;
+    border-left: 3px solid #f9a825; /* Đường viền cam nổi bật */
+}
+
+.project-entry h3 {
+    margin: 0;
+    font-size: 1.25em;
+    color: #1a4d80;
+}
+
+.info-line {
+    font-style: italic;
+    color: #666;
+    margin: 5px 0 8px 0;
+    font-size: 0.95em;
+}
+
+.description, .result {
+    margin: 5px 0;
+    font-size: 1em;
+}
+
+.result {
+    font-weight: bold;
+    color: #007bff; /* Nhấn mạnh kết quả */
+}
+
+/* --- Học Vấn & Chứng chỉ --- */
+.edu-entry h3 {
+    margin: 0;
+    font-size: 1.15em;
+    color: #333;
+}
+
+.awards-certs ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.awards-certs li {
+    background-color: #e9f5ff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    border-left: 5px solid #007bff;
+}
